@@ -1,0 +1,6 @@
+numpy
+pandas
+scipy
+matplotlib
+mysql-connector-python
+requests
