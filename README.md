@@ -115,6 +115,21 @@ python -m pytest -q                 # tests (set TEST_DATABASE_URL to also test 
 * `demo_output/demo.md`: a run on simulated prices that were built to mean revert. It
   proves the plumbing works; its numbers say nothing about real markets.
 
+## What the backtest found
+
+Over three years of real prices (Dec 2023 to Dec 2026) the strategy lost a little: about
+−2% in total, a Sharpe ratio of about −0.2 and a worst drawdown of about −5%, after costs.
+Trades that reverted as expected made money (+$9.3k over 20 trades). The losses came from
+relationships that broke: trades closed because the spread failed the next monthly test
+(−$7.8k over 34 trades) or ran out of time (−$3.6k over 10 trades).
+
+So plain daily close pairs trading on well known groups has no clear edge after costs.
+That matches what research on pairs trading has found since the early 2000s: the easy
+pairs got crowded. The value here is the engine (testing, sizing, risk tracking, logging),
+not a money making signal. Ideas worth testing next, on fresh data rather than this
+window: intraday prices, a regime filter that stands aside when correlations break, and
+wider groups such as sector ETFs against their top holdings.
+
 ## Honest limitations
 
 * Cointegration found in the past can break (mergers, a company changing business, a
