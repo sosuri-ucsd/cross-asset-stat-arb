@@ -7,16 +7,16 @@
 | Metric | Value |
 |---|---|
 | Period | 2023-12-08 to 2026-12-14 (756 trading days) |
-| Total return | -2.1% |
-| Annualized return | -0.7% |
-| Annualized volatility | 3.2% |
-| Sharpe ratio | -0.22 |
-| Max drawdown | -5.3% |
-| Average gross / net exposure | $18,471 / $821 |
+| Total return | -4.7% |
+| Annualized return | -1.6% |
+| Annualized volatility | 3.8% |
+| Sharpe ratio | -0.41 |
+| Max drawdown | -7.9% |
+| Average gross / net exposure | $28,650 / $949 |
 | Today gross / net exposure | $0 / $0 |
 | Closed trades | 64 |
-| Win rate | 51.6% |
-| Average holding period | 10.2 days |
+| Win rate | 48.4% |
+| Average holding period | 15.7 days |
 
 ![equity](charts/backtest_equity.png)
 
@@ -24,9 +24,8 @@
 
 | Reason | Trades | Total P&L | Avg P&L |
 |---|---|---|---|
-| deselected | 34 | $-7,842 | $-231 |
-| reverted | 20 | $9,344 | $467 |
-| time_stop | 10 | $-3,573 | $-357 |
+| reverted | 31 | $12,401 | $400 |
+| time_stop | 33 | $-17,071 | $-517 |
 
 ![z-scores](charts/backtest_zscores.png)
 
@@ -46,12 +45,12 @@ None.
 | Date | Spread | Reason | Days | P&L |
 |---|---|---|---|---|
 | 2026-08-06 | JPM/BAC | time_stop | 10 | $-19 |
-| 2026-08-10 | COIN/ETH-USD | deselected | 8 | $-379 |
-| 2026-09-09 | GLD/SLV/GDX | deselected | 22 | $-904 |
-| 2026-09-09 | GDX/GLD | deselected | 21 | $-1,026 |
+| 2026-09-08 | COIN/ETH-USD | time_stop | 28 | $-983 |
+| 2026-09-09 | GDX/GLD | time_stop | 21 | $-1,026 |
+| 2026-09-17 | GLD/SLV/GDX | time_stop | 28 | $-691 |
 | 2026-09-25 | JPM/BAC/WFC | time_stop | 9 | $-160 |
 | 2026-09-28 | JPM/BAC | time_stop | 10 | $-200 |
-| 2026-10-08 | JPM/BAC/WFC | deselected | 5 | $-58 |
-| 2026-10-08 | JPM/BAC | deselected | 5 | $-30 |
+| 2026-10-14 | JPM/BAC/WFC | time_stop | 9 | $-633 |
+| 2026-10-15 | JPM/BAC | time_stop | 10 | $-593 |
 | 2026-10-27 | ETH-USD/IBIT/MSTR | time_stop | 11 | $-87 |
 | 2026-11-04 | ETH-USD/IBIT/MSTR | reverted | 4 | $768 |
