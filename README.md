@@ -8,16 +8,6 @@ logs every trade, spread reading and daily P&L to PostgreSQL.
 
 No real money is traded.
 
-## Explain it to a non-quant (30 seconds)
-
-Coke and Pepsi sell almost the same thing to the same people, so their stock prices
-tend to move together. Some days one runs ahead of the other for no lasting reason.
-This system watches dozens of such "buddy" groups (two oil giants, two card networks,
-Bitcoin and the Bitcoin ETF, and so on), measures how far apart they normally drift,
-and when the gap gets unusually wide it buys the one that fell behind and sells the
-one that ran ahead. It doesn't care whether the market goes up or down, only that the
-gap shrinks back to normal. When it does, it closes the trade and books the profit.
-
 ## How it works
 
 ```mermaid
