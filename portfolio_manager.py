@@ -61,16 +61,14 @@ class Engine:
         selected_ids = {s.id for s in spreads}
         log_p = np.log(prices)
 
-        # 3. A spread that dropped out of this month's selection can't be entered again, but
-        #    a trade already open in it keeps running under its own exit rules. (An earlier
-        #    version force closed these; on real data those forced exits were the biggest
-        #    source of losses, because they cut trades before the gap had time to close.)
-        for pos in open_pos.values():
-            if pos["spread_id"] not in selected_ids:
-                spreads.append(Spread(list(pos["assets"]), list(pos["weights"]), "held", np.nan, np.nan,
-                                      pos["half_life"]))
+        # 3. Close trades in spreads that failed this month's tests. If the evidence that
+        #    the assets are tied together is gone, the reason for the trade is gone too.
+        #    (Tested the alternative, letting those trades run to their own exits, on real
+        #    data: they mostly hit the time stop and lost more. See README.)
+        for sid in [sid for sid in open_pos if sid not in selected_ids]:
+            cost_today += self._close(today, open_pos.pop(sid), px_today, np.nan, "deselected")
 
-        # 4. Signals for each spread we either hold or may enter.
+        # 4. Signals for each selected spread.
         for sp in spreads:
             if any(a not in prices.columns or pd.isna(px_today[a]) for a in sp.assets):
                 continue

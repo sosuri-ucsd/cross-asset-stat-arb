@@ -52,10 +52,8 @@ flowchart LR
    * The ten strongest spreads (lowest ADF p-value) are traded.
 3. **Signal.** For each spread, z = (today's spread − 60 day average) / 60 day standard
    deviation. Enter when |z| > 2, exit when |z| < 0.5. Stop out if |z| goes past 4 the wrong
-   way, or after 3 half-lives with no reversion. A spread that drops out of the monthly
-   selection can't be entered again, but a trade already open in it runs until one of its
-   own exit rules fires. (The first version force closed those trades. On real data the
-   forced exits were the biggest source of losses, so that rule was removed.)
+   way, or after 3 half-lives with no reversion. If a spread fails the next monthly tests,
+   any open trade in it is closed: the evidence behind the trade is gone.
 4. **Proportional long/short legs.** A spread is a set of dollar weights on log prices,
    such as +$1 of KO and −$0.9 of PEP. Buying the spread means buying those weights,
    selling it means the reverse.
