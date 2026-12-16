@@ -6,3 +6,6 @@ config_secrets.py
 *.env
 data/
 output/
+.pytest_cache/
+*.db
+ledger/backtest.db

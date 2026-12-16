@@ -1,0 +1,57 @@
+# Live paper portfolio. Every weekday after the US close:
+#   1. start a fresh PostgreSQL server and load yesterday's database from ledger/statarb.sql
+#   2. run one trading day (python main.py run), which writes to PostgreSQL
+#   3. dump the database back to ledger/statarb.sql and commit it with the report
+name: daily-stat-arb
+
+on:
+  schedule:
+    - cron: "30 21 * * 1-5"   # 21:30 UTC = 4:30 PM ET in winter, 5:30 PM ET in summer
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ledger-writes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: statarb
+          POSTGRES_PASSWORD: statarb
+          POSTGRES_DB: statarb
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U statarb" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://statarb:statarb@localhost:5432/statarb
+      PGPASSWORD: statarb
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql+psycopg://statarb:statarb@localhost:5432/statarb
+      - name: Load yesterday's database
+        run: |
+          psql -h localhost -U statarb -d statarb -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+          if [ -f ledger/statarb.sql ]; then psql -h localhost -U statarb -d statarb -v ON_ERROR_STOP=1 -q -f ledger/statarb.sql; fi
+      - run: python main.py run
+      - name: Save database and commit
+        run: |
+          mkdir -p ledger
+          pg_dump -h localhost -U statarb -d statarb --no-owner --no-privileges -f ledger/statarb.sql
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ledger/statarb.sql reports
+          git diff --cached --quiet || git commit -m "Daily stat arb run $(date -u +%F)"
+          git push
