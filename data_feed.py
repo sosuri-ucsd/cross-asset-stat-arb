@@ -21,12 +21,18 @@ class YahooFeed:
         self.yf, self.anchor = yf, anchor
 
     def closes(self, tickers: list[str], days: int) -> pd.DataFrame:
+        import datetime as dt
         need = sorted(set(tickers) | {self.anchor})
-        raw = self.yf.download(need, period=f"{int(days * 1.6) + 10}d", auto_adjust=True,
-                               progress=False, threads=True)["Close"]
+        start = dt.date.today() - dt.timedelta(days=int(days * 1.6) + 10)
+        end = dt.date.today() + dt.timedelta(days=1)          # include today's bar
+        # threads=False: yfinance's shared cache can lock up when many downloads run at once.
+        raw = self.yf.download(need, start=start.isoformat(), end=end.isoformat(), auto_adjust=True,
+                               progress=False, threads=False)["Close"]
         raw.index = pd.to_datetime(raw.index).tz_localize(None).normalize()
         raw = raw[raw[self.anchor].notna()]          # stock market days only
         raw = raw.ffill(limit=3)                     # fill the odd missing print
+        print("Last dates in data:", [str(d.date()) for d in raw.index[-3:]],
+              "| missing today:", [t for t in tickers if pd.isna(raw[t].iloc[-1])])
         return raw[tickers].tail(days)
 
 

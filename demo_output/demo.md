@@ -7,16 +7,16 @@
 | Metric | Value |
 |---|---|
 | Period | 2023-12-20 to 2025-09-05 (448 trading days) |
-| Total return | 34.1% |
-| Annualized return | 18.0% |
-| Annualized volatility | 3.6% |
-| Sharpe ratio | 5.31 |
+| Total return | 36.0% |
+| Annualized return | 18.9% |
+| Annualized volatility | 3.8% |
+| Sharpe ratio | 5.28 |
 | Max drawdown | -0.9% |
-| Average gross / net exposure | $36,132 / $-740 |
+| Average gross / net exposure | $37,512 / $-712 |
 | Today gross / net exposure | $26,681 / $193 |
 | Closed trades | 99 |
-| Win rate | 94.9% |
-| Average holding period | 6.4 days |
+| Win rate | 98.0% |
+| Average holding period | 6.7 days |
 
 ![equity](charts/demo_equity.png)
 
@@ -24,9 +24,8 @@
 
 | Reason | Trades | Total P&L | Avg P&L |
 |---|---|---|---|
-| deselected | 9 | $1,338 | $149 |
-| reverted | 75 | $31,870 | $425 |
-| time_stop | 15 | $1,492 | $99 |
+| reverted | 83 | $34,823 | $420 |
+| time_stop | 16 | $1,753 | $110 |
 
 ![z-scores](charts/demo_zscores.png)
 

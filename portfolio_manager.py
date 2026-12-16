@@ -58,14 +58,19 @@ class Engine:
             active = db.active_spreads()
 
         spreads = [self._to_spread(r) for r in active.itertuples(index=False)]
-        keep_ids = {s.id for s in spreads}
+        selected_ids = {s.id for s in spreads}
         log_p = np.log(prices)
 
-        # 3. Close anything that was dropped from the new selection.
-        for sid in [s for s in open_pos if s not in keep_ids]:
-            cost_today += self._close(today, open_pos.pop(sid), px_today, np.nan, "deselected")
+        # 3. A spread that dropped out of this month's selection can't be entered again, but
+        #    a trade already open in it keeps running under its own exit rules. (An earlier
+        #    version force closed these; on real data those forced exits were the biggest
+        #    source of losses, because they cut trades before the gap had time to close.)
+        for pos in open_pos.values():
+            if pos["spread_id"] not in selected_ids:
+                spreads.append(Spread(list(pos["assets"]), list(pos["weights"]), "held", np.nan, np.nan,
+                                      pos["half_life"]))
 
-        # 4. Signals for each active spread.
+        # 4. Signals for each spread we either hold or may enter.
         for sp in spreads:
             if any(a not in prices.columns or pd.isna(px_today[a]) for a in sp.assets):
                 continue
@@ -85,7 +90,7 @@ class Engine:
                 continue
 
             side = entry_signal(z, cfg.ENTRY_Z, cfg.STOP_Z)
-            if side and len(open_pos) < cfg.MAX_SPREADS:
+            if side and sp.id in selected_ids and len(open_pos) < cfg.MAX_SPREADS:
                 daily_chg = s.diff().tail(cfg.Z_WINDOW).std()
                 pos, cost = self._open(today, sp, side, z, daily_chg, px_today)
                 open_pos[sp.id] = pos
@@ -125,6 +130,7 @@ class Engine:
                                 "reason": "entry", "z": z, "legs": _json(legs), "gross": gross, "cost": cost,
                                 "pnl": None, "days_held": 0})
         pos = {"spread_id": sp.id, "side": side, "entry_date": today, "entry_z": z, "half_life": sp.half_life,
+               "assets": list(sp.assets), "weights": [float(x) for x in sp.weights],
                "shares": shares, "last_prices": {a: float(px[a]) for a in sp.assets},
                "gross": gross, "pnl": -cost, "days_held": 0}
         return pos, cost

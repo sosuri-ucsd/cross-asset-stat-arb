@@ -46,6 +46,7 @@ positions = Table(
     "positions", meta,
     Column("spread_id", String(120), primary_key=True),
     Column("side", Integer), Column("entry_date", Date), Column("entry_z", Float), Column("half_life", Float),
+    Column("assets", Text), Column("weights", Text),              # JSON lists: the spread being traded
     Column("shares", Text), Column("last_prices", Text),          # JSON dicts
     Column("gross", Float), Column("pnl", Float), Column("days_held", Integer))
 
@@ -95,12 +96,12 @@ class DB:
     def open_positions(self) -> pd.DataFrame:
         with self.engine.connect() as c:
             df = pd.read_sql(select(positions), c)
-        for col in ("shares", "last_prices"):
+        for col in ("assets", "weights", "shares", "last_prices"):
             df[col] = df[col].apply(json.loads)
         return df
 
     def upsert_position(self, row: dict) -> None:
-        row = dict(row, shares=json.dumps(row["shares"]), last_prices=json.dumps(row["last_prices"]))
+        row = dict(row, **{k: json.dumps(row[k]) for k in ("assets", "weights", "shares", "last_prices")})
         with self.engine.begin() as c:
             c.execute(delete(positions).where(positions.c.spread_id == row["spread_id"]))
             c.execute(insert(positions), [row])
