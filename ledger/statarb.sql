@@ -2,15 +2,14 @@
 -- PostgreSQL database dump
 --
 
-\restrict unQO0MOXOMjfJYGzt1UWnobiFT7HBHrvIb2stGQItrfs1anQ1aKBGnIPPNnJVDD
+\restrict lIjipdPaqFHoBEb4aFIMFSa0SrTgWHQqMdLtv6fVBL4QfwClhDmWaRfAW0GHsH6
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
--- Dumped by pg_dump version 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
+-- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -221,6 +220,7 @@ ALTER TABLE ONLY public.trades ALTER COLUMN id SET DEFAULT nextval('public.trade
 
 COPY public.daily_pnl (date, pnl, equity, gross_exposure, net_exposure, n_positions) FROM stdin;
 2026-12-14	0	100000	0	0	0
+2026-12-16	0	100000	0	0	0
 \.
 
 
@@ -259,6 +259,9 @@ COPY public.spread_history (date, spread_id, value, z) FROM stdin;
 2026-12-14	CVX/COP	1.2069965505993565	-0.5128921428637963
 2026-12-14	XOM/CVX/COP	-0.27119081310556936	-1.306590529751022
 2026-12-14	TLT/IEF	-3.8599110711952873	-0.8577373066746209
+2026-12-16	CVX/COP	1.1978405426457668	-1.1295349419127347
+2026-12-16	XOM/CVX/COP	-0.2755373505442984	-1.4882438581244015
+2026-12-16	TLT/IEF	-3.863672879568365	-1.4603829910310233
 \.
 
 
@@ -343,5 +346,5 @@ ALTER TABLE ONLY public.trades
 -- PostgreSQL database dump complete
 --
 
-\unrestrict unQO0MOXOMjfJYGzt1UWnobiFT7HBHrvIb2stGQItrfs1anQ1aKBGnIPPNnJVDD
+\unrestrict lIjipdPaqFHoBEb4aFIMFSa0SrTgWHQqMdLtv6fVBL4QfwClhDmWaRfAW0GHsH6
 

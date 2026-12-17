@@ -6,10 +6,10 @@
 
 | Metric | Value |
 |---|---|
-| Period | 2026-12-14 to 2026-12-14 (1 trading days) |
+| Period | 2026-12-14 to 2026-12-16 (2 trading days) |
 | Total return | 0.0% |
 | Annualized return | n/a |
-| Annualized volatility | n/a |
+| Annualized volatility | 0.0% |
 | Sharpe ratio | n/a |
 | Max drawdown | 0.0% |
 | Average gross / net exposure | $0 / $0 |
