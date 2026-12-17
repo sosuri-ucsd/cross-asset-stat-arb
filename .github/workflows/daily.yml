@@ -41,15 +41,22 @@ jobs:
       - run: python -m pytest -q
         env:
           TEST_DATABASE_URL: postgresql+psycopg://statarb:statarb@localhost:5432/statarb
+      # psql and pg_dump run inside the Postgres 16 container, so the dump always matches
+      # the server version. (The runner's own client is newer and writes settings that
+      # Postgres 16 rejects.) The grep drops those lines from any older dump.
       - name: Load yesterday's database
         run: |
-          psql -h localhost -U statarb -d statarb -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
-          if [ -f ledger/statarb.sql ]; then psql -h localhost -U statarb -d statarb -v ON_ERROR_STOP=1 -q -f ledger/statarb.sql; fi
+          PG="docker exec -i ${{ job.services.postgres.id }}"
+          $PG psql -U statarb -d statarb -q -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+          if [ -f ledger/statarb.sql ]; then
+            grep -v -E '^\\(un)?restrict |^SET transaction_timeout' ledger/statarb.sql \
+              | $PG psql -U statarb -d statarb -v ON_ERROR_STOP=1 -q
+          fi
       - run: python main.py run
       - name: Save database and commit
         run: |
           mkdir -p ledger
-          pg_dump -h localhost -U statarb -d statarb --no-owner --no-privileges -f ledger/statarb.sql
+          docker exec ${{ job.services.postgres.id }} pg_dump -U statarb -d statarb --no-owner --no-privileges > ledger/statarb.sql
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add ledger/statarb.sql reports
