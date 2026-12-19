@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict r4VK3aNEg4uABeiXfYX9lfPFaj67r9xszDicmZkv7WaH05R0UzQb359RhPchmFg
+\restrict wTGvga5QLKfXIPe496EhZ8VZQSNvc4ELn0ecEVlbZriXqYPTHB3GjFUfyPAEUjS
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -222,6 +222,7 @@ COPY public.daily_pnl (date, pnl, equity, gross_exposure, net_exposure, n_positi
 2026-12-14	0	100000	0	0	0
 2026-12-16	0	100000	0	0	0
 2026-12-17	0	100000	0	0	0
+2026-12-18	0	100000	0	0	0
 \.
 
 
@@ -266,6 +267,9 @@ COPY public.spread_history (date, spread_id, value, z) FROM stdin;
 2026-12-17	CVX/COP	1.1942479841966769	-1.3564309995441508
 2026-12-17	XOM/CVX/COP	-0.2669107368239958	-1.070319319847262
 2026-12-17	TLT/IEF	-3.864345940692443	-1.594865075203886
+2026-12-18	CVX/COP	1.1955284234144496	-1.215573986494614
+2026-12-18	XOM/CVX/COP	-0.25605780704813164	-0.5537908286838711
+2026-12-18	TLT/IEF	-3.8629100842565895	-1.3138771305807049
 \.
 
 
@@ -350,5 +354,5 @@ ALTER TABLE ONLY public.trades
 -- PostgreSQL database dump complete
 --
 
-\unrestrict r4VK3aNEg4uABeiXfYX9lfPFaj67r9xszDicmZkv7WaH05R0UzQb359RhPchmFg
+\unrestrict wTGvga5QLKfXIPe496EhZ8VZQSNvc4ELn0ecEVlbZriXqYPTHB3GjFUfyPAEUjS
 

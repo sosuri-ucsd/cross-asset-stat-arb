@@ -6,7 +6,7 @@
 
 | Metric | Value |
 |---|---|
-| Period | 2026-12-14 to 2026-12-17 (3 trading days) |
+| Period | 2026-12-14 to 2026-12-18 (4 trading days) |
 | Total return | 0.0% |
 | Annualized return | n/a |
 | Annualized volatility | 0.0% |
