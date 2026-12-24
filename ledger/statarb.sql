@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict HRWJGFNxaBPSYHYVZIvfbcOfq8hSt0WsIOiDnRtafA4LQ2QIdPydbHngfdr7Uo4
+\restrict QG57viMH9KTPvOyXGSIVOEUpvwiqnceP8Tue9lFOepfgiXdtieQvErqJBytBuf1
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -224,6 +224,7 @@ COPY public.daily_pnl (date, pnl, equity, gross_exposure, net_exposure, n_positi
 2026-12-17	0	100000	0	0	0
 2026-12-18	0	100000	0	0	0
 2026-12-21	0	100000	0	0	0
+2026-12-22	-5.000000000000001	99995	25000.000000000004	-7325.662148974967	1
 \.
 
 
@@ -232,6 +233,7 @@ COPY public.daily_pnl (date, pnl, equity, gross_exposure, net_exposure, n_positi
 --
 
 COPY public.positions (spread_id, side, entry_date, entry_z, half_life, assets, weights, shares, last_prices, gross, pnl, days_held) FROM stdin;
+TLT/IEF	1	2026-12-22	-2.02209316795037	9.431783888780888	["TLT", "IEF"]	[1.0, -1.8289602938137917]	{"TLT": 110.63056120891875, "IEF": -178.08319407294778}	{"TLT": 79.87999725341797, "IEF": 90.76000213623047}	25000.000000000004	-5.000000000000001	0
 \.
 
 
@@ -251,6 +253,7 @@ COPY public.selections (id, formed_on, spread_id, grp, assets, weights, method, 
 --
 
 COPY public.signals (id, date, spread_id, z, action) FROM stdin;
+1	2026-12-22	TLT/IEF	-2.02209316795037	BUY_SPREAD
 \.
 
 
@@ -274,6 +277,9 @@ COPY public.spread_history (date, spread_id, value, z) FROM stdin;
 2026-12-21	CVX/COP	1.1974283104331622	-1.037789944490746
 2026-12-21	XOM/CVX/COP	-0.26222433170659	-0.8389958165923277
 2026-12-21	TLT/IEF	-3.8627700618752474	-1.7152204485601912
+2026-12-22	CVX/COP	1.1987211389553991	-0.9317807420467619
+2026-12-22	XOM/CVX/COP	-0.2613210811651543	-0.809953680837032
+2026-12-22	TLT/IEF	-3.8648274936935376	-2.02209316795037
 \.
 
 
@@ -282,6 +288,7 @@ COPY public.spread_history (date, spread_id, value, z) FROM stdin;
 --
 
 COPY public.trades (id, date, spread_id, action, reason, z, legs, gross, cost, pnl, days_held) FROM stdin;
+1	2026-12-22	TLT/IEF	OPEN_LONG	entry	-2.02209316795037	[{"ticker": "TLT", "shares": 110.63056120891875, "price": 79.87999725341797}, {"ticker": "IEF", "shares": -178.08319407294778, "price": 90.76000213623047}]	25000.000000000004	5.000000000000001	\N	0
 \.
 
 
@@ -296,14 +303,14 @@ SELECT pg_catalog.setval('public.selections_id_seq', 3, true);
 -- Name: signals_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.signals_id_seq', 1, false);
+SELECT pg_catalog.setval('public.signals_id_seq', 1, true);
 
 
 --
 -- Name: trades_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.trades_id_seq', 1, false);
+SELECT pg_catalog.setval('public.trades_id_seq', 1, true);
 
 
 --
@@ -358,5 +365,5 @@ ALTER TABLE ONLY public.trades
 -- PostgreSQL database dump complete
 --
 
-\unrestrict HRWJGFNxaBPSYHYVZIvfbcOfq8hSt0WsIOiDnRtafA4LQ2QIdPydbHngfdr7Uo4
+\unrestrict QG57viMH9KTPvOyXGSIVOEUpvwiqnceP8Tue9lFOepfgiXdtieQvErqJBytBuf1
 
