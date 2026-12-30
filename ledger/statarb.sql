@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict CQ30pSLfkjMCyyeN2PPWKbo5FxaPPhiizTtrQrhw8jxasOipIDOfK0EHf4rsBYV
+\restrict aprHdy1XTFySaiNueaZWXi0VAnhUVsxbjidlMOXPLVMLk3aZtcNCVqPXUanVRvS
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -377,5 +377,5 @@ ALTER TABLE ONLY public.trades
 -- PostgreSQL database dump complete
 --
 
-\unrestrict CQ30pSLfkjMCyyeN2PPWKbo5FxaPPhiizTtrQrhw8jxasOipIDOfK0EHf4rsBYV
+\unrestrict aprHdy1XTFySaiNueaZWXi0VAnhUVsxbjidlMOXPLVMLk3aZtcNCVqPXUanVRvS
 
