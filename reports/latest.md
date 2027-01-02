@@ -6,14 +6,14 @@
 
 | Metric | Value |
 |---|---|
-| Period | 2026-12-14 to 2026-12-30 (11 trading days) |
+| Period | 2026-12-14 to 2026-12-31 (12 trading days) |
 | Total return | -0.0% |
 | Annualized return | n/a |
 | Annualized volatility | 0.2% |
-| Sharpe ratio | -4.80 |
+| Sharpe ratio | -3.27 |
 | Max drawdown | -0.0% |
-| Average gross / net exposure | $13,612 / $-4,003 |
-| Today gross / net exposure | $24,882 / $-7,365 |
+| Average gross / net exposure | $14,525 / $-4,282 |
+| Today gross / net exposure | $24,566 / $-7,354 |
 | Closed trades | 0 |
 | Win rate | n/a |
 | Average holding period | n/a |
@@ -32,4 +32,4 @@
 
 | Spread | Side | Since | Entry z | Legs (shares) | P&L |
 |---|---|---|---|---|---|
-| TLT/IEF | long spread | 2026-12-22 | -2.02 | TLT +110.6, IEF -178.1 | $-44 |
+| TLT/IEF | long spread | 2026-12-22 | -2.02 | TLT +110.6, IEF -178.1 | $-33 |
